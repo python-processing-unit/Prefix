@@ -1,0 +1,21 @@
+passing:
+  - name: image-dimensions
+    language: Prefix
+    source: |
+        import("image")
+        tensor img = tensor([0d2, 0d3, 0d4], 0d0)
+        assert(eq(image.WIDTH(img), 0d2))
+        assert(eq(image.HEIGHT(img), 0d3))
+        assert(eq(image.CHANNELS(img), 0d4))
+
+  - name: image-invert-preserves-alpha
+    language: Prefix
+    source: |
+        import("image")
+        tensor img = tensor([0d2, 0d2, 0d4], 0d128)
+        tensor inv = image.INVERT(img)
+        assert(eq(inv[0d1, 0d1, 0d1], 0d127))
+        assert(eq(inv[0d1, 0d1, 0d2], 0d127))
+        assert(eq(inv[0d1, 0d1, 0d3], 0d127))
+        assert(eq(inv[0d1, 0d1, 0d4], 0d128))
+        assert(eq(image.INVERT(inv), img))

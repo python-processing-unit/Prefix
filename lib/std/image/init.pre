@@ -80,9 +80,9 @@ func tensor FLIP_H(tensor img){
 }
 
 func tensor INVERT(tensor img){
-    tensor return = m-(tensor(shape(img), 0xFF), img)
-    return[# , # , 0d4] = img[# , # , 0d4] ! Preserve alpha
-    pop("return")
+    tensor inverted = m-(tensor(shape(img), 0xFF), img)
+    inverted[# , # , 0d4] = img[# , # , 0d4] ! Preserve alpha
+    pop("inverted")
 }
 
 func tensor RECT(tensor img, int x, int y, int width, int height, tensor color, int fill, int thickness){
