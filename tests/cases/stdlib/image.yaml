@@ -4,18 +4,108 @@ passing:
     source: |
         import("image")
         tensor img = tensor([0d2, 0d3, 0d4], 0d0)
-        assert(eq(image.WIDTH(img), 0d2))
-        assert(eq(image.HEIGHT(img), 0d3))
-        assert(eq(image.CHANNELS(img), 0d4))
+        assert(eq(image.width(img), 0d2))
+        assert(eq(image.height(img), 0d3))
+        assert(eq(image.channels(img), 0d4))
 
-  - name: image-invert-preserves-alpha
+  - name: image-channels
+    language: Prefix
+    source: |
+        import("image")
+        tensor img = tensor([0d2, 0d2, 0d4], 0d0)
+        img = image.fill_rect(img, 0d1, 0d1, 0d2, 0d2, [0d10, 0d20, 0d30, 0d255])
+        tensor red = image.r(img)
+        assert(eq(image.width(red), 0d2))
+        assert(eq(image.height(red), 0d2))
+        assert(eq(red[0d1, 0d1], 0d10))
+        assert(eq(image.g(img)[0d1, 0d1], 0d20))
+        assert(eq(image.b(img)[0d1, 0d1], 0d30))
+        assert(eq(image.a(img)[0d1, 0d1], 0d255))
+
+  - name: image-pixel-accessors
+    language: Prefix
+    source: |
+        import("image")
+        tensor img = tensor([0d3, 0d3, 0d4], 0d0)
+        img = image.fill_rect(img, 0d2, 0d2, 0d2, 0d2, [0d1, 0d2, 0d3, 0d255])
+        tensor px = image.pixel(img, 0d2, 0d2)
+        assert(eq(len_dim(px, 0d1), 0d4))
+        assert(eq(px[0d1], 0d1))
+        assert(eq(px[0d2], 0d2))
+        assert(eq(px[0d3], 0d3))
+        assert(eq(px[0d4], 0d255))
+        assert(eq(image.pixel_r(img, 0d2, 0d2), 0d1))
+        assert(eq(image.pixel_g(img, 0d2, 0d2), 0d2))
+        assert(eq(image.pixel_b(img, 0d2, 0d2), 0d3))
+        assert(eq(image.pixel_a(img, 0d2, 0d2), 0d255))
+        assert(eq(image.pixel_r(img, 0d1, 0d1), 0d0))
+
+  - name: image-invert-colors-preserves-alpha
     language: Prefix
     source: |
         import("image")
         tensor img = tensor([0d2, 0d2, 0d4], 0d128)
-        tensor inv = image.INVERT(img)
+        tensor inv = image.invert_colors(img)
         assert(eq(inv[0d1, 0d1, 0d1], 0d127))
         assert(eq(inv[0d1, 0d1, 0d2], 0d127))
         assert(eq(inv[0d1, 0d1, 0d3], 0d127))
         assert(eq(inv[0d1, 0d1, 0d4], 0d128))
-        assert(eq(image.INVERT(inv), img))
+        assert(eq(image.invert_colors(inv), img))
+
+  - name: image-flip
+    language: Prefix
+    source: |
+        import("image")
+        tensor img = tensor([0d4, 0d2, 0d4], 0d0)
+        tensor painted = image.fill_rect(img, 0d1, 0d1, 0d1, 0d2, [0d255, 0d0, 0d0, 0d255])
+        assert(eq(image.pixel_r(painted, 0d1, 0d1), 0d255))
+        tensor flipped = image.flip_v(painted)
+        assert(eq(image.pixel_r(flipped, 0d4, 0d1), 0d255))
+        assert(eq(image.pixel_r(flipped, 0d1, 0d1), 0d0))
+        tensor mirrored = image.flip_h(painted)
+        assert(eq(image.pixel_r(mirrored, 0d1, 0d2), 0d255))
+        assert(eq(image.pixel_r(mirrored, 0d1, 0d1), 0d255))
+
+  - name: image-shapes
+    language: Prefix
+    source: |
+        import("image")
+        tensor img = tensor([0d8, 0d8, 0d4], 0d0)
+        tensor color = [0d255, 0d0, 0d0, 0d255]
+        tensor box = image.rect(img, 0d1, 0d1, 0d4, 0d4, color, 0d1, 0d1)
+        tensor box_alias = image.rectangle(img, 0d1, 0d1, 0d4, 0d4, color, 0d1, 0d1)
+        tensor frame = image.square(img, 0d1, 0d1, 0d3, color, 0d0, 0d2)
+        tensor dot = image.circle(img, [0d4, 0d4], 0d2, color, 0d1, 0d1)
+        tensor oval = image.fill_ellipse(img, [0d4, 0d4], 0d3, 0d2, color)
+        assert(eq(image.width(box), 0d8))
+        assert(eq(box, box_alias))
+        assert(eq(image.width(frame), 0d8))
+        assert(eq(image.pixel_r(dot, 0d4, 0d4), 0d255))
+        assert(eq(image.pixel_r(oval, 0d4, 0d4), 0d255))
+        assert(eq(image.pixel_r(img, 0d1, 0d1), 0d0))
+
+  - name: image-crop
+    language: Prefix
+    source: |
+        import("image")
+        tensor img = tensor([0d8, 0d8, 0d4], 0d0)
+        img = image.fill_rect(img, 0d2, 0d2, 0d4, 0d4, [0d9, 0d0, 0d0, 0d255])
+        tensor corners = [[0d2, 0d2], [0d5, 0d2], [0d2, 0d5], [0d5, 0d5]]
+        tensor cropped = image.crop(img, corners)
+        assert(eq(image.width(cropped), 0d4))
+        assert(eq(image.height(cropped), 0d4))
+        assert(eq(image.pixel_r(cropped, 0d1, 0d1), 0d9))
+
+failing:
+  - name: image-load-unsupported-format
+    language: Prefix
+    source: |
+        import("image")
+        image.load("picture.gif")
+
+  - name: image-crop-invalid-corners
+    language: Prefix
+    source: |
+        import("image")
+        tensor img = tensor([0d4, 0d4, 0d4], 0d0)
+        image.crop(img, [0d1, 0d2])

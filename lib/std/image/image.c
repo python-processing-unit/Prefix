@@ -772,10 +772,10 @@ static Value save_with_gdiplus(Interpreter *interp, Value imgv, const char *path
 static Value op_load_png(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 1, 1, "LOAD_PNG", line, col)) {
+    if (!expect_argc_range(interp, argc, 1, 1, "load_png", line, col)) {
         return value_null();
     }
-    const char *path = expect_str(interp, args[0], "LOAD_PNG", line, col);
+    const char *path = expect_str(interp, args[0], "load_png", line, col);
     if (interp->error) {
         return value_null();
     }
@@ -783,17 +783,17 @@ static Value op_load_png(Interpreter *interp, Value *args, int argc, Expr **arg_
     return load_with_gdiplus(interp, path, line, col);
 #else
     (void)path;
-    return fail(interp, "LOAD_PNG not supported on this platform", line, col);
+    return fail(interp, "load_png not supported on this platform", line, col);
 #endif
 }
 
 static Value op_load_jpeg(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 1, 1, "LOAD_JPEG", line, col)) {
+    if (!expect_argc_range(interp, argc, 1, 1, "load_jpeg", line, col)) {
         return value_null();
     }
-    const char *path = expect_str(interp, args[0], "LOAD_JPEG", line, col);
+    const char *path = expect_str(interp, args[0], "load_jpeg", line, col);
     if (interp->error) {
         return value_null();
     }
@@ -801,17 +801,17 @@ static Value op_load_jpeg(Interpreter *interp, Value *args, int argc, Expr **arg
     return load_with_gdiplus(interp, path, line, col);
 #else
     (void)path;
-    return fail(interp, "LOAD_JPEG not supported on this platform", line, col);
+    return fail(interp, "load_jpeg not supported on this platform", line, col);
 #endif
 }
 
 static Value op_load_bmp(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 1, 1, "LOAD_BMP", line, col)) {
+    if (!expect_argc_range(interp, argc, 1, 1, "load_bmp", line, col)) {
         return value_null();
     }
-    const char *path = expect_str(interp, args[0], "LOAD_BMP", line, col);
+    const char *path = expect_str(interp, args[0], "load_bmp", line, col);
     if (interp->error) {
         return value_null();
     }
@@ -819,23 +819,23 @@ static Value op_load_bmp(Interpreter *interp, Value *args, int argc, Expr **arg_
     return load_with_gdiplus(interp, path, line, col);
 #else
     (void)path;
-    return fail(interp, "LOAD_BMP not supported on this platform", line, col);
+    return fail(interp, "load_bmp not supported on this platform", line, col);
 #endif
 }
 
 static Value op_save_png(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 2, 3, "SAVE_PNG", line, col)) {
+    if (!expect_argc_range(interp, argc, 2, 3, "save_png", line, col)) {
         return value_null();
     }
-    const char *path = expect_str(interp, args[1], "SAVE_PNG", line, col);
+    const char *path = expect_str(interp, args[1], "save_png", line, col);
     if (interp->error) {
         return value_null();
     }
     int quality = 100;
     if (argc >= 3) {
-        quality = (int)expect_int(interp, args[2], "SAVE_PNG", line, col);
+        quality = (int)expect_int(interp, args[2], "save_png", line, col);
     }
     if (interp->error) {
         return value_null();
@@ -845,23 +845,23 @@ static Value op_save_png(Interpreter *interp, Value *args, int argc, Expr **arg_
 #else
     (void)quality;
     (void)path;
-    return fail(interp, "SAVE_PNG not supported on this platform", line, col);
+    return fail(interp, "save_png not supported on this platform", line, col);
 #endif
 }
 
 static Value op_save_jpeg(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 2, 3, "SAVE_JPEG", line, col)) {
+    if (!expect_argc_range(interp, argc, 2, 3, "save_jpeg", line, col)) {
         return value_null();
     }
-    const char *path = expect_str(interp, args[1], "SAVE_JPEG", line, col);
+    const char *path = expect_str(interp, args[1], "save_jpeg", line, col);
     if (interp->error) {
         return value_null();
     }
     int quality = 85;
     if (argc >= 3) {
-        quality = (int)expect_int(interp, args[2], "SAVE_JPEG", line, col);
+        quality = (int)expect_int(interp, args[2], "save_jpeg", line, col);
     }
     if (interp->error) {
         return value_null();
@@ -871,17 +871,17 @@ static Value op_save_jpeg(Interpreter *interp, Value *args, int argc, Expr **arg
 #else
     (void)quality;
     (void)path;
-    return fail(interp, "SAVE_JPEG not supported on this platform", line, col);
+    return fail(interp, "save_jpeg not supported on this platform", line, col);
 #endif
 }
 
 static Value op_save_bmp(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 2, 2, "SAVE_BMP", line, col)) {
+    if (!expect_argc_range(interp, argc, 2, 2, "save_bmp", line, col)) {
         return value_null();
     }
-    const char *path = expect_str(interp, args[1], "SAVE_BMP", line, col);
+    const char *path = expect_str(interp, args[1], "save_bmp", line, col);
     if (interp->error) {
         return value_null();
     }
@@ -889,17 +889,17 @@ static Value op_save_bmp(Interpreter *interp, Value *args, int argc, Expr **arg_
     return save_with_gdiplus(interp, args[0], path, L"image/bmp", 100, line, col);
 #else
     (void)path;
-    return fail(interp, "SAVE_BMP not supported on this platform", line, col);
+    return fail(interp, "save_bmp not supported on this platform", line, col);
 #endif
 }
 
 static Value op_polygon(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 3, 5, "POLYGON", line, col)) {
+    if (!expect_argc_range(interp, argc, 3, 5, "polygon", line, col)) {
         return value_null();
     }
-    Value out = copy_image_checked(interp, args[0], "POLYGON", line, col);
+    Value out = copy_image_checked(interp, args[0], "polygon", line, col);
     if (interp->error) {
         return value_null();
     }
@@ -911,7 +911,7 @@ static Value op_polygon(Interpreter *interp, Value *args, int argc, Expr **arg_n
         return value_null();
     }
     int color[4];
-    if (!parse_color_rgba(interp, args[2], color, "POLYGON", line, col)) {
+    if (!parse_color_rgba(interp, args[2], color, "polygon", line, col)) {
         free(pts);
         value_free(out);
         return value_null();
@@ -919,10 +919,10 @@ static Value op_polygon(Interpreter *interp, Value *args, int argc, Expr **arg_n
     int fill = 1;
     int thickness = 1;
     if (argc >= 4) {
-        fill = (int)expect_int(interp, args[3], "POLYGON", line, col);
+        fill = (int)expect_int(interp, args[3], "polygon", line, col);
     }
     if (argc >= 5) {
-        thickness = (int)expect_int(interp, args[4], "POLYGON", line, col);
+        thickness = (int)expect_int(interp, args[4], "polygon", line, col);
     }
     if (interp->error) {
         free(pts);
@@ -940,10 +940,10 @@ static Value op_polygon(Interpreter *interp, Value *args, int argc, Expr **arg_n
 static Value op_ellipse(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 5, 7, "ELLIPSE", line, col)) {
+    if (!expect_argc_range(interp, argc, 5, 7, "ellipse", line, col)) {
         return value_null();
     }
-    Value out = copy_image_checked(interp, args[0], "ELLIPSE", line, col);
+    Value out = copy_image_checked(interp, args[0], "ellipse", line, col);
     if (interp->error) {
         return value_null();
     }
@@ -951,35 +951,35 @@ static Value op_ellipse(Interpreter *interp, Value *args, int argc, Expr **arg_n
     if (args[1].type != VAL_TENSOR || !args[1].as.tensor || args[1].as.tensor->ndim != 1 ||
         args[1].as.tensor->shape[0] != 2) {
         value_free(out);
-        return fail(interp, "ELLIPSE center must be tensor[2]", line, col);
+        return fail(interp, "ellipse center must be tensor[2]", line, col);
     }
     Value cxv = args[1].as.tensor->data[0];
     Value cyv = args[1].as.tensor->data[1];
     if (cxv.type != VAL_INT || cyv.type != VAL_INT) {
         value_free(out);
-        return fail(interp, "ELLIPSE center coordinates must be int", line, col);
+        return fail(interp, "ellipse center coordinates must be int", line, col);
     }
     /* Convert center from user (1-based) to internal (0-based) */
     int cx = (int)cxv.as.i - 1;
     int cy = (int)cyv.as.i - 1;
-    int rx = (int)expect_int(interp, args[2], "ELLIPSE", line, col);
-    int ry = (int)expect_int(interp, args[3], "ELLIPSE", line, col);
+    int rx = (int)expect_int(interp, args[2], "ellipse", line, col);
+    int ry = (int)expect_int(interp, args[3], "ellipse", line, col);
     if (interp->error) {
         value_free(out);
         return value_null();
     }
     int color[4];
-    if (!parse_color_rgba(interp, args[4], color, "ELLIPSE", line, col)) {
+    if (!parse_color_rgba(interp, args[4], color, "ellipse", line, col)) {
         value_free(out);
         return value_null();
     }
     int fill = 1;
     int thickness = 1;
     if (argc >= 6) {
-        fill = (int)expect_int(interp, args[5], "ELLIPSE", line, col);
+        fill = (int)expect_int(interp, args[5], "ellipse", line, col);
     }
     if (argc >= 7) {
-        thickness = (int)expect_int(interp, args[6], "ELLIPSE", line, col);
+        thickness = (int)expect_int(interp, args[6], "ellipse", line, col);
     }
     if (interp->error) {
         value_free(out);
@@ -1029,10 +1029,10 @@ static Value op_threshhold_a(Interpreter *interp, Value *args, int argc, Expr **
                              int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 2, 3, "THRESHHOLD_A", line, col)) {
+    if (!expect_argc_range(interp, argc, 2, 3, "threshhold_a", line, col)) {
         return value_null();
     }
-    return threshold_channel(interp, args[0], args[1], (argc >= 3) ? args[2] : value_null(), 3, "THRESHHOLD_A", line,
+    return threshold_channel(interp, args[0], args[1], (argc >= 3) ? args[2] : value_null(), 3, "threshhold_a", line,
                              col);
 }
 
@@ -1040,10 +1040,10 @@ static Value op_threshhold_r(Interpreter *interp, Value *args, int argc, Expr **
                              int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 2, 3, "THRESHHOLD_R", line, col)) {
+    if (!expect_argc_range(interp, argc, 2, 3, "threshhold_r", line, col)) {
         return value_null();
     }
-    return threshold_channel(interp, args[0], args[1], (argc >= 3) ? args[2] : value_null(), 0, "THRESHHOLD_R", line,
+    return threshold_channel(interp, args[0], args[1], (argc >= 3) ? args[2] : value_null(), 0, "threshhold_r", line,
                              col);
 }
 
@@ -1051,10 +1051,10 @@ static Value op_threshhold_g(Interpreter *interp, Value *args, int argc, Expr **
                              int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 2, 3, "THRESHHOLD_G", line, col)) {
+    if (!expect_argc_range(interp, argc, 2, 3, "threshhold_g", line, col)) {
         return value_null();
     }
-    return threshold_channel(interp, args[0], args[1], (argc >= 3) ? args[2] : value_null(), 1, "THRESHHOLD_G", line,
+    return threshold_channel(interp, args[0], args[1], (argc >= 3) ? args[2] : value_null(), 1, "threshhold_g", line,
                              col);
 }
 
@@ -1062,10 +1062,10 @@ static Value op_threshhold_b(Interpreter *interp, Value *args, int argc, Expr **
                              int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 2, 3, "THRESHHOLD_B", line, col)) {
+    if (!expect_argc_range(interp, argc, 2, 3, "threshhold_b", line, col)) {
         return value_null();
     }
-    return threshold_channel(interp, args[0], args[1], (argc >= 3) ? args[2] : value_null(), 2, "THRESHHOLD_B", line,
+    return threshold_channel(interp, args[0], args[1], (argc >= 3) ? args[2] : value_null(), 2, "threshhold_b", line,
                              col);
 }
 
@@ -1149,27 +1149,27 @@ static Value resize_impl(Interpreter *interp, Value imgv, int new_w, int new_h, 
 static Value op_scale(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 3, 4, "SCALE", line, col)) {
+    if (!expect_argc_range(interp, argc, 3, 4, "scale", line, col)) {
         return value_null();
     }
     ImageView iv;
-    if (!image_from_value(interp, args[0], "SCALE", line, col, &iv)) {
+    if (!image_from_value(interp, args[0], "scale", line, col, &iv)) {
         return value_null();
     }
-    double sx = expect_num(interp, args[1], "SCALE", line, col);
-    double sy = expect_num(interp, args[2], "SCALE", line, col);
+    double sx = expect_num(interp, args[1], "scale", line, col);
+    double sy = expect_num(interp, args[2], "scale", line, col);
     if (interp->error) {
         return value_null();
     }
     int aa = 1;
     if (argc >= 4) {
-        aa = (int)expect_int(interp, args[3], "SCALE", line, col);
+        aa = (int)expect_int(interp, args[3], "scale", line, col);
     }
     if (interp->error) {
         return value_null();
     }
     if (sx <= 0.0 || sy <= 0.0) {
-        return fail(interp, "SCALE factors must be > 0", line, col);
+        return fail(interp, "scale factors must be > 0", line, col);
     }
     int nw = (int)floor(((double)iv.w * sx) + 0.5);
     int nh = (int)floor(((double)iv.h * sy) + 0.5);
@@ -1179,41 +1179,41 @@ static Value op_scale(Interpreter *interp, Value *args, int argc, Expr **arg_nod
     if (nh < 1) {
         nh = 1;
     }
-    return resize_impl(interp, args[0], nw, nh, aa != 0, "SCALE", line, col);
+    return resize_impl(interp, args[0], nw, nh, aa != 0, "scale", line, col);
 }
 
 static Value op_resize(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 3, 4, "RESIZE", line, col)) {
+    if (!expect_argc_range(interp, argc, 3, 4, "resize", line, col)) {
         return value_null();
     }
-    int nw = (int)expect_int(interp, args[1], "RESIZE", line, col);
-    int nh = (int)expect_int(interp, args[2], "RESIZE", line, col);
+    int nw = (int)expect_int(interp, args[1], "resize", line, col);
+    int nh = (int)expect_int(interp, args[2], "resize", line, col);
     if (interp->error) {
         return value_null();
     }
     int aa = 1;
     if (argc >= 4) {
-        aa = (int)expect_int(interp, args[3], "RESIZE", line, col);
+        aa = (int)expect_int(interp, args[3], "resize", line, col);
     }
     if (interp->error) {
         return value_null();
     }
-    return resize_impl(interp, args[0], nw, nh, aa != 0, "RESIZE", line, col);
+    return resize_impl(interp, args[0], nw, nh, aa != 0, "resize", line, col);
 }
 
 static Value op_rotate(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 2, 2, "ROTATE", line, col)) {
+    if (!expect_argc_range(interp, argc, 2, 2, "rotate", line, col)) {
         return value_null();
     }
     ImageView iv;
-    if (!image_from_value(interp, args[0], "ROTATE", line, col, &iv)) {
+    if (!image_from_value(interp, args[0], "rotate", line, col, &iv)) {
         return value_null();
     }
-    double deg = expect_num(interp, args[1], "ROTATE", line, col);
+    double deg = expect_num(interp, args[1], "rotate", line, col);
     if (interp->error) {
         return value_null();
     }
@@ -1255,19 +1255,19 @@ static Value op_rotate(Interpreter *interp, Value *args, int argc, Expr **arg_no
 static Value op_blit(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 4, 5, "BLIT", line, col)) {
+    if (!expect_argc_range(interp, argc, 4, 5, "blit", line, col)) {
         return value_null();
     }
     ImageView src;
     ImageView dst;
-    if (!image_from_value(interp, args[0], "BLIT", line, col, &src)) {
+    if (!image_from_value(interp, args[0], "blit", line, col, &src)) {
         return value_null();
     }
-    if (!image_from_value(interp, args[1], "BLIT", line, col, &dst)) {
+    if (!image_from_value(interp, args[1], "blit", line, col, &dst)) {
         return value_null();
     }
-    int ox = (int)expect_int(interp, args[2], "BLIT", line, col);
-    int oy = (int)expect_int(interp, args[3], "BLIT", line, col);
+    int ox = (int)expect_int(interp, args[2], "blit", line, col);
+    int oy = (int)expect_int(interp, args[3], "blit", line, col);
     /* Convert origin from user (1-based) to internal (0-based) */
     ox = ox - 1;
     oy = oy - 1;
@@ -1276,13 +1276,13 @@ static Value op_blit(Interpreter *interp, Value *args, int argc, Expr **arg_node
     }
     int mix = 1;
     if (argc >= 5) {
-        mix = (int)expect_int(interp, args[4], "BLIT", line, col);
+        mix = (int)expect_int(interp, args[4], "blit", line, col);
     }
     if (interp->error) {
         return value_null();
     }
 
-    Value out = copy_image_checked(interp, args[1], "BLIT", line, col);
+    Value out = copy_image_checked(interp, args[1], "blit", line, col);
     if (interp->error) {
         return value_null();
     }
@@ -1307,10 +1307,10 @@ static Value op_blit(Interpreter *interp, Value *args, int argc, Expr **arg_node
 static Value op_grayscale(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 1, 1, "GRAYSCALE", line, col)) {
+    if (!expect_argc_range(interp, argc, 1, 1, "grayscale", line, col)) {
         return value_null();
     }
-    Value out = copy_image_checked(interp, args[0], "GRAYSCALE", line, col);
+    Value out = copy_image_checked(interp, args[0], "grayscale", line, col);
     if (interp->error) {
         return value_null();
     }
@@ -1334,18 +1334,18 @@ static Value op_replace_color(Interpreter *interp, Value *args, int argc, Expr *
                               int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 3, 3, "REPLACE_COLOR", line, col)) {
+    if (!expect_argc_range(interp, argc, 3, 3, "replace_color", line, col)) {
         return value_null();
     }
     int target[4];
     int repl[4];
-    if (!parse_color_rgba(interp, args[1], target, "REPLACE_COLOR", line, col)) {
+    if (!parse_color_rgba(interp, args[1], target, "replace_color", line, col)) {
         return value_null();
     }
-    if (!parse_color_rgba(interp, args[2], repl, "REPLACE_COLOR", line, col)) {
+    if (!parse_color_rgba(interp, args[2], repl, "replace_color", line, col)) {
         return value_null();
     }
-    Value out = copy_image_checked(interp, args[0], "REPLACE_COLOR", line, col);
+    Value out = copy_image_checked(interp, args[0], "replace_color", line, col);
     if (interp->error) {
         return value_null();
     }
@@ -1373,22 +1373,22 @@ static Value op_replace_color(Interpreter *interp, Value *args, int argc, Expr *
 static Value op_blur(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 2, 2, "BLUR", line, col)) {
+    if (!expect_argc_range(interp, argc, 2, 2, "blur", line, col)) {
         return value_null();
     }
-    int radius = (int)expect_int(interp, args[1], "BLUR", line, col);
+    int radius = (int)expect_int(interp, args[1], "blur", line, col);
     if (interp->error) {
         return value_null();
     }
     if (radius < 0) {
-        return fail(interp, "BLUR radius must be >= 0", line, col);
+        return fail(interp, "blur radius must be >= 0", line, col);
     }
     if (radius == 0) {
-        return copy_image_checked(interp, args[0], "BLUR", line, col);
+        return copy_image_checked(interp, args[0], "blur", line, col);
     }
 
     ImageView iv;
-    if (!image_from_value(interp, args[0], "BLUR", line, col, &iv)) {
+    if (!image_from_value(interp, args[0], "blur", line, col, &iv)) {
         return value_null();
     }
     Value temp = make_image(iv.w, iv.h);
@@ -1442,7 +1442,7 @@ static Value op_blur(Interpreter *interp, Value *args, int argc, Expr **arg_node
 static Value op_edge(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 1, 1, "EDGE", line, col)) {
+    if (!expect_argc_range(interp, argc, 1, 1, "edge", line, col)) {
         return value_null();
     }
     Value blur1_args[2] = {args[0], value_int(1)};
@@ -1459,8 +1459,8 @@ static Value op_edge(Interpreter *interp, Value *args, int argc, Expr **arg_node
 
     ImageView i1;
     ImageView i2;
-    if (!image_from_value(interp, b1, "EDGE", line, col, &i1) ||
-        !image_from_value(interp, b2, "EDGE", line, col, &i2)) {
+    if (!image_from_value(interp, b1, "edge", line, col, &i1) ||
+        !image_from_value(interp, b2, "edge", line, col, &i2)) {
         value_free(b1);
         value_free(b2);
         return value_null();
@@ -1498,7 +1498,7 @@ static int parse_palette(Interpreter *interp, Value v, int **out_colors, size_t 
     *out_colors = NULL;
     *out_n = 0;
     if (v.type != VAL_TENSOR || !v.as.tensor) {
-        set_runtime_error(interp, "CELLSHADE palette must be tensor", line, col);
+        set_runtime_error(interp, "cellshade palette must be tensor", line, col);
         return 0;
     }
     Tensor *t = v.as.tensor;
@@ -1544,14 +1544,14 @@ static int parse_palette(Interpreter *interp, Value v, int **out_colors, size_t 
         *out_n = n;
         return 1;
     }
-    set_runtime_error(interp, "CELLSHADE palette must be [N,3|4] or [3|4]", line, col);
+    set_runtime_error(interp, "cellshade palette must be [N,3|4] or [3|4]", line, col);
     return 0;
 }
 
 static Value op_cellshade(Interpreter *interp, Value *args, int argc, Expr **arg_nodes, Env *env, int line, int col) {
     (void)arg_nodes;
     (void)env;
-    if (!expect_argc_range(interp, argc, 2, 2, "CELLSHADE", line, col)) {
+    if (!expect_argc_range(interp, argc, 2, 2, "cellshade", line, col)) {
         return value_null();
     }
     int *palette = NULL;
@@ -1560,7 +1560,7 @@ static Value op_cellshade(Interpreter *interp, Value *args, int argc, Expr **arg
         return value_null();
     }
 
-    Value out = copy_image_checked(interp, args[0], "CELLSHADE", line, col);
+    Value out = copy_image_checked(interp, args[0], "cellshade", line, col);
     if (interp->error) {
         free(palette);
         return value_null();
@@ -1604,25 +1604,25 @@ void prefix_extension_init(prefix_ext_context *ctx) {
     if (!ctx) {
         return;
     }
-    ctx->register_operator("LOAD_PNG", (prefix_operator_fn)op_load_png, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("LOAD_JPEG", (prefix_operator_fn)op_load_jpeg, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("LOAD_BMP", (prefix_operator_fn)op_load_bmp, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("SAVE_PNG", (prefix_operator_fn)op_save_png, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("SAVE_JPEG", (prefix_operator_fn)op_save_jpeg, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("SAVE_BMP", (prefix_operator_fn)op_save_bmp, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("POLYGON", (prefix_operator_fn)op_polygon, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("ELLIPSE", (prefix_operator_fn)op_ellipse, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("THRESHHOLD_A", (prefix_operator_fn)op_threshhold_a, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("THRESHHOLD_R", (prefix_operator_fn)op_threshhold_r, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("THRESHHOLD_G", (prefix_operator_fn)op_threshhold_g, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("THRESHHOLD_B", (prefix_operator_fn)op_threshhold_b, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("SCALE", (prefix_operator_fn)op_scale, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("RESIZE", (prefix_operator_fn)op_resize, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("ROTATE", (prefix_operator_fn)op_rotate, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("BLIT", (prefix_operator_fn)op_blit, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("GRAYSCALE", (prefix_operator_fn)op_grayscale, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("REPLACE_COLOR", (prefix_operator_fn)op_replace_color, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("BLUR", (prefix_operator_fn)op_blur, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("EDGE", (prefix_operator_fn)op_edge, PREFIX_EXTENSION_MODULE_RESTRICTED);
-    ctx->register_operator("CELLSHADE", (prefix_operator_fn)op_cellshade, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("load_png", (prefix_operator_fn)op_load_png, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("load_jpeg", (prefix_operator_fn)op_load_jpeg, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("load_bmp", (prefix_operator_fn)op_load_bmp, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("save_png", (prefix_operator_fn)op_save_png, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("save_jpeg", (prefix_operator_fn)op_save_jpeg, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("save_bmp", (prefix_operator_fn)op_save_bmp, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("polygon", (prefix_operator_fn)op_polygon, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("ellipse", (prefix_operator_fn)op_ellipse, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("threshhold_a", (prefix_operator_fn)op_threshhold_a, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("threshhold_r", (prefix_operator_fn)op_threshhold_r, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("threshhold_g", (prefix_operator_fn)op_threshhold_g, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("threshhold_b", (prefix_operator_fn)op_threshhold_b, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("scale", (prefix_operator_fn)op_scale, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("resize", (prefix_operator_fn)op_resize, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("rotate", (prefix_operator_fn)op_rotate, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("blit", (prefix_operator_fn)op_blit, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("grayscale", (prefix_operator_fn)op_grayscale, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("replace_color", (prefix_operator_fn)op_replace_color, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("blur", (prefix_operator_fn)op_blur, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("edge", (prefix_operator_fn)op_edge, PREFIX_EXTENSION_MODULE_RESTRICTED);
+    ctx->register_operator("cellshade", (prefix_operator_fn)op_cellshade, PREFIX_EXTENSION_MODULE_RESTRICTED);
 }

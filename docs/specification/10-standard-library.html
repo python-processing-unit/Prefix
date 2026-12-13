@@ -62,6 +62,33 @@ from collection.
 - `func bool gc.ignore(str symbol)` = Stop tracking `symbol`. The call MUST raise a runtime error if `symbol` does not exist.
 - `func bool gc.collect()` = Delete all tracked symbols without future references and return whether any symbols were deleted.
 
+### 10.3 Image
+
+The `image` standard-library module provides helpers for loading, saving, drawing on, and transforming raster images. It is implemented by the bundled `image` extension and is importable under the name `image`.
+
+An image is a `tensor` shaped `[width][height][channels]` whose elements are `int` values in the range `0` through `0xFF`, ordered `r`, `g`, `b`, `a`. Images are indexed from `1`. A color is a `tensor` of three or four elements interpreted as `r`, `g`, `b`, and optionally `a`; a three-element color MUST be treated as fully opaque. Drawing operations MUST blend `color` into the existing pixels using its alpha channel, so a color whose alpha is `0xFF` replaces the destination pixel and a smaller alpha blends proportionally.
+
+Every operation MUST return a new image and MUST NOT mutate its arguments. Loading, saving, and `image.show` require the `image` and `win32` extensions and are supported only on Windows; on any other platform they MUST raise a runtime error.
+
+#### 10.3.1 API
+
+- `tensor image.load(str img_path)` = Load the image file named by `img_path`. The format MUST be selected from the file extension: `png` for PNG, `jpg` or `jpeg` for JPEG, and `bmp` for BMP. Any other extension MUST raise a runtime error.
+- `int image.width(tensor img)`, `int image.height(tensor img)`, `int image.channels(tensor img)` = Return, respectively, the first, second, and third dimension of `img`.
+- `tensor image.r(tensor img)`, `tensor image.g(tensor img)`, `tensor image.b(tensor img)`, `tensor image.a(tensor img)` = Return the named channel of `img` as a `[width][height]` tensor.
+- `tensor image.pixel(tensor img, int x, int y)` = Return the pixel at column `x` and row `y` as a `[4]` tensor ordered `r`, `g`, `b`, `a`.
+- `int image.pixel_r(tensor img, int x, int y)`, `int image.pixel_g(tensor img, int x, int y)`, `int image.pixel_b(tensor img, int x, int y)`, `int image.pixel_a(tensor img, int x, int y)` = Return the named channel value of the pixel at column `x` and row `y`.
+- `tensor image.flip_v(tensor img)` = Return `img` with its first dimension reversed.
+- `tensor image.flip_h(tensor img)` = Return `img` with its second dimension reversed.
+- `tensor image.invert_colors(tensor img)` = Return `img` with each color channel value replaced by `0xFF` minus that value. The alpha channel MUST be copied unchanged.
+- `tensor image.rect(tensor img, int x, int y, int width, int height, tensor color, int fill, int thickness)` = Return `img` with a rectangle whose top-left pixel is column `x`, row `y` and whose size is `width` by `height` pixels. `fill` MUST be nonzero to fill the rectangle and `0` to draw only its outline. `thickness` MUST be the outline width in pixels and MUST be treated as `1` when smaller than `1`.
+- `tensor image.rectangle(tensor img, int x, int y, int width, int height, tensor color, int fill, int thickness)` = Behave exactly as `image.rect`.
+- `tensor image.fill_rect(tensor img, int x, int y, int width, int height, tensor color)` = Return `img` with a filled rectangle, equivalently `image.rect` with `fill` set to `1` and `thickness` set to `1`.
+- `tensor image.square(tensor img, int x, int y, int size, tensor color, int fill, int thickness)` = Return `img` with a rectangle of `size` by `size` pixels whose top-left pixel is column `x`, row `y`.
+- `tensor image.fill_ellipse(tensor img, tensor center, int rx, int ry, tensor color)` = Return `img` with a filled ellipse whose center is the two-element tensor `center` (column, row) with radii `rx` and `ry`.
+- `tensor image.circle(tensor img, tensor center, int radius, tensor color, int fill, int thickness)` = Return `img` with an ellipse of equal radii `radius`.
+- `tensor image.crop(tensor img, tensor corners)` = Return the sub-image bounded by `corners`, which MUST be a `[4][2]` tensor holding `[tl_x, tl_y]`, `[tr_x, tr_y]`, `[bl_x, bl_y]`, and `[br_x, br_y]`. Any other shape MUST raise a runtime error.
+- `bool image.show(tensor img)` = Save `img` as a PNG file in the system temporary directory, open that file with the system default image viewer, and MUST return `false`.
+
   
   </script>
 

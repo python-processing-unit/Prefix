@@ -10,82 +10,82 @@ extend("image")
 
 import("path")
 
-func tensor LOAD(str img_path){
+func tensor load(str img_path){
     str ext = path.extension_name(img_path)
     if(eq(ext, "png")){
-        return(LOAD_PNG(img_path))
+        return(load_png(img_path))
     } elseif (or(eq(ext, "jpg"),eq(ext, "jpeg"))){
-        return(LOAD_JPEG(img_path))
+        return(load_jpeg(img_path))
     } elseif (eq(ext, "bmp")){
-        return(LOAD_BMP(img_path))
+        return(load_bmp(img_path))
     } else {
         throw("Unsupported image format: ",ext)
     }
 }
 
-func int WIDTH(tensor img){
+func int width(tensor img){
     return(len_dim(img, 0d1))
 }
 
-func int HEIGHT(tensor img){
+func int height(tensor img){
     return(len_dim(img, 0d2))
 }
 
-func int CHANNELS(tensor img){
+func int channels(tensor img){
     return(len_dim(img, 0d3))
 }
 
-func tensor R(tensor img){
+func tensor r(tensor img){
     return(img[# , # , 0d1])
 }
 
-func tensor G(tensor img){
+func tensor g(tensor img){
     return(img[# , # , 0d2])
 }
 
-func tensor B(tensor img){
+func tensor b(tensor img){
     return(img[# , # , 0d3])
 }
 
-func tensor A(tensor img){
+func tensor a(tensor img){
     return(img[# , # , 0d4])
 }
 
-func tensor PIXEL(tensor img, int x, int y){
+func tensor pixel(tensor img, int x, int y){
     return(img[x, y, #])
 }
 
-func int PIXEL_R(tensor img, int x, int y){
+func int pixel_r(tensor img, int x, int y){
     return(img[x, y, 0d1])
 }
 
-func int PIXEL_G(tensor img, int x, int y){
+func int pixel_g(tensor img, int x, int y){
     return(img[x, y, 0d2])
 }
 
-func int PIXEL_B(tensor img, int x, int y){
+func int pixel_b(tensor img, int x, int y){
     return(img[x, y, 0d3])
 }
 
-func int PIXEL_A(tensor img, int x, int y){
+func int pixel_a(tensor img, int x, int y){
     return(img[x, y, 0d4])
 }
 
-func tensor FLIP_V(tensor img){
+func tensor flip_v(tensor img){
     return(flip_dim(img, 0d1))
 }
 
-func tensor FLIP_H(tensor img){
+func tensor flip_h(tensor img){
     return(flip_dim(img, 0d2))
 }
 
-func tensor INVERT(tensor img){
+func tensor invert_colors(tensor img){
     tensor inverted = m-(tensor(shape(img), 0xFF), img)
     inverted[# , # , 0d4] = img[# , # , 0d4] ! Preserve alpha
     pop("inverted")
 }
 
-func tensor RECT(tensor img, int x, int y, int width, int height, tensor color, int fill, int thickness){
+func tensor rect(tensor img, int x, int y, int width, int height, tensor color, int fill, int thickness){
     tensor pts = [ ^
         [x, y], ^
         [+(x, -(width, 0d1)), y], ^
@@ -93,41 +93,41 @@ func tensor RECT(tensor img, int x, int y, int width, int height, tensor color, 
         [x, +(y, -(height, 0d1))], ^
         [x, y] ^
     ]
-    return(POLYGON(img, pts, color, fill, thickness))
+    return(polygon(img, pts, color, fill, thickness))
 }
 
-func tensor RECTANGLE(tensor img, int x, int y, int width, int height, tensor color, int fill, int thickness){
-    return(RECT(img, x, y, width, height, color, fill, thickness))
+func tensor rectangle(tensor img, int x, int y, int width, int height, tensor color, int fill, int thickness){
+    return(rect(img, x, y, width, height, color, fill, thickness))
 }
 
-func tensor FILL_RECT(tensor img, int x, int y, int width, int height, tensor color){
-    return(RECT(img, x, y, width, height, color, 0d1, 0d1))
+func tensor fill_rect(tensor img, int x, int y, int width, int height, tensor color){
+    return(rect(img, x, y, width, height, color, 0d1, 0d1))
 }
 
-func tensor FILL_ELLIPSE(tensor img, tensor center, int rx, int ry, tensor color){
-    return(ELLIPSE(img, center, rx, ry, color, 0d1, 0d1))
+func tensor fill_ellipse(tensor img, tensor center, int rx, int ry, tensor color){
+    return(ellipse(img, center, rx, ry, color, 0d1, 0d1))
 }
  
-func tensor SQUARE(tensor img, int x, int y, int size, tensor color, int fill, int thickness){
-    return(RECT(img, x, y, size, size, color, fill, thickness))
+func tensor square(tensor img, int x, int y, int size, tensor color, int fill, int thickness){
+    return(rect(img, x, y, size, size, color, fill, thickness))
 }
 
-func tensor CIRCLE(tensor img, tensor center, int radius, tensor color, int fill, int thickness){
-    return(ELLIPSE(img, center, radius, radius, color, fill, thickness))
+func tensor circle(tensor img, tensor center, int radius, tensor color, int fill, int thickness){
+    return(ellipse(img, center, radius, radius, color, fill, thickness))
 }
 
-func tensor CROP(tensor img, tensor corners){
+func tensor crop(tensor img, tensor corners){
     if(neq(shape(corners), [0d4, 0d2])){
-        throw("CROP corners must be a 0d4 by 0d2 tensor: [[tl_x, tl_y], [tr_x, tr_y], [bl_x, bl_y], [br_x, br_y]]")
+        throw("image.crop corners must be a 4 by 2 tensor: [[tl_x, tl_y], [tr_x, tr_y], [bl_x, bl_y], [br_x, br_y]]")
     }
     return(img[min(corners[# , 0d1]):max(corners[# , 0d1]), min(corners[# , 0d2]):max(corners[# , 0d2]), #])
 }
 
-func bool SHOW(tensor img){
+func bool show(tensor img){
     ! Save the image to the provided path and open it with the system default
     ! viewer on Windows. `img_path` is treated as the target file path.
     str img_path = "C:/Windows/Temp/tmp_img.png"
-    SAVE_PNG(img, img_path, 0d0)
+    save_png(img, img_path, 0d0)
     ! ShellExecuteW(hwnd, operation, file, params, dir, showcmd)
     ! Use NULL hwnd (0), operation "open", empty params and dir, showcmd=1
     win32.WIN_CALL("shell32", "ShellExecuteW", "PSSSSI", "P", 0d0, "open", img_path, "", "", 0d1)

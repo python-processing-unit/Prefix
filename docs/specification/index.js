@@ -526,6 +526,26 @@ window.SPEC_INDEX = [
                              "level":  4,
                              "text":  "10.1.1 API",
                              "slug":  "1011-api"
+                         },
+                         {
+                             "level":  3,
+                             "text":  "10.2 Garbage collection",
+                             "slug":  "102-garbage-collection"
+                         },
+                         {
+                             "level":  4,
+                             "text":  "10.2.1 API",
+                             "slug":  "1021-api"
+                         },
+                         {
+                             "level":  3,
+                             "text":  "10.3 Image",
+                             "slug":  "103-image"
+                         },
+                         {
+                             "level":  4,
+                             "text":  "10.3.1 API",
+                             "slug":  "1031-api"
                          }
                      ]
     }
